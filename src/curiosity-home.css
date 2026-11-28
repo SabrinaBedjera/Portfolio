@@ -303,7 +303,7 @@
 .ch-object--education > a:hover .ch-object__art,
 .ch-object--education > a:focus-visible .ch-object__art { transform: none; }
 
-/* ---------- Selected Work: the four issues as a stack on the table ----------
+/* ---------- Selected Work: the five issues as a stack on the table ----------
    Each cover reuses the carousel artwork (IssueArt). The plane lies flat
    in perspective; --i is a magazine's place in the stack (0 = top). On
    hover or focus the issues beneath slide back, each stepping up just far
@@ -320,7 +320,7 @@
 }
 .ch-mags__plane {
   position: absolute;
-  left: 34.5%;
+  left: 45%;
   top: 4%;
   width: 33%;
   aspect-ratio: .715;
@@ -352,7 +352,7 @@
   transform-origin: 50% 100%;
   /* fanned out by default; gathers into a stack on hover or focus */
   transform:
-    translate3d(var(--fan-x), var(--fan-y), calc((3 - var(--i)) * 4px))
+    translate3d(var(--fan-x), var(--fan-y), calc((4 - var(--i)) * 4px))
     rotate(var(--fan-turn, 0deg));
   transition: transform .45s cubic-bezier(.3, .7, .2, 1);
 }
@@ -371,17 +371,19 @@
    Pacific to the left, Drinking Water out to the right, Critical Minerals
    in front (--i). Each shift leaves the issue's title (top left)
    uncovered. Gathered, Energy is the cover on top (--si, 0 = top). */
-.ch-mag:nth-child(1) { --si: 3; } .ch-mag:nth-child(2) { --si: 2; }
-.ch-mag:nth-child(3) { --si: 0; } .ch-mag:nth-child(4) { --si: 1; }
-.ch-mag:nth-child(1) { --fan-x: 74%; --fan-y: -3%; --rest-turn: 3deg; --fan-turn: 5deg; }     /* Drinking Water, at the back */
-.ch-mag:nth-child(2) { --fan-x: -86%; --fan-y: 6%; --rest-turn: -2deg; --fan-turn: -14deg; }  /* Pacific */
-.ch-mag:nth-child(3) { --fan-x: -48%; --fan-y: 1%; --rest-turn: 1.5deg; --fan-turn: -7deg; }  /* Energy */
-.ch-mag:nth-child(4) { --fan-x: -7%; --fan-y: 0%; --rest-turn: -1deg; --fan-turn: -1deg; }     /* Critical Minerals, on top */
+.ch-mag:nth-child(1) { --si: 4; } .ch-mag:nth-child(2) { --si: 3; }
+.ch-mag:nth-child(3) { --si: 0; } .ch-mag:nth-child(4) { --si: 2; }
+.ch-mag:nth-child(5) { --si: 1; }
+.ch-mag:nth-child(1) { --fan-x: 78%; --fan-y: -3%; --rest-turn: 3deg; --fan-turn: 5deg; }      /* Drinking Water, at the back */
+.ch-mag:nth-child(2) { --fan-x: -121%; --fan-y: 7%; --rest-turn: -2deg; --fan-turn: -17deg; }  /* Pacific */
+.ch-mag:nth-child(3) { --fan-x: -83%; --fan-y: 3%; --rest-turn: 1.5deg; --fan-turn: -11deg; }  /* Energy */
+.ch-mag:nth-child(4) { --fan-x: -45%; --fan-y: 1%; --rest-turn: -1deg; --fan-turn: -6deg; }    /* Data Centers */
+.ch-mag:nth-child(5) { --fan-x: -7%; --fan-y: 0%; --rest-turn: 1deg; --fan-turn: -1deg; }      /* Critical Minerals, on top */
 .ch-mag .issue__visual img { pointer-events: none; }
 .ch-object--selected-work > a:hover .ch-mag,
 .ch-object--selected-work > a:focus-visible .ch-mag {
   transform:
-    translate3d(calc(var(--si) * 1.6% + var(--rest-x, 0%)), calc(var(--si) * -2.4%), calc((3 - var(--si)) * 4px))
+    translate3d(calc(var(--si) * 1.6% + var(--rest-x, 0%)), calc(var(--si) * -2.4%), calc((4 - var(--si)) * 4px))
     rotate(var(--rest-turn, 0deg));
 }
 /* fixed hit area over the stack and its fanned-out extent */
@@ -440,13 +442,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ch-mag { transition: none; }
-  /* the magazines stay fanned out: all four titles, no movement */
+  /* the magazines stay fanned out: all five titles, no movement */
   .ch-object--selected-work > a:hover .ch-mags__plane,
   .ch-object--selected-work > a:focus-visible .ch-mags__plane { transform: rotateX(50deg) rotateZ(-8deg) scale(var(--fan-scale, 1)); }
   .ch-object--selected-work > a:hover .ch-mag,
   .ch-object--selected-work > a:focus-visible .ch-mag {
     transform:
-      translate3d(var(--fan-x), var(--fan-y), calc((3 - var(--i)) * 4px))
+      translate3d(var(--fan-x), var(--fan-y), calc((4 - var(--i)) * 4px))
       rotate(var(--fan-turn, 0deg));
   }
   /* steam appears, still and faint, instead of rising */

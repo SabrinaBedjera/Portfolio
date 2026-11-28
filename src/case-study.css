@@ -325,6 +325,8 @@
 .cs-chart iframe { display: block; width: 100%; height: clamp(460px, 56vw, 660px); border: 0; }
 /* the animated scatterplot needs room for its legend, axis labels and time controls */
 .cs-chart--tall iframe { height: clamp(580px, 62vw, 780px); }
+.cs-chart--map iframe { height: clamp(640px, 62vw, 860px); }
+.cs-chart__phone { display: none; }
 
 .cs-cta {
   max-width: none;
@@ -433,5 +435,8 @@
   .cs-chart header { flex-direction: column; align-items: flex-start; }
   .cs-chart iframe { height: 520px; }
   .cs-chart--tall iframe { height: 640px; }
+  /* the full map is heavy on a phone, so it opens in its own tab */
+  .cs-chart--map iframe, .cs-chart--map header a { display: none; }
+  .cs-chart--map .cs-chart__phone { display: block; padding: 20px; color: var(--cs-accent); font-size: 16px; font-weight: 600; }
   .cs-footer { flex-direction: column; align-items: flex-start; }
 }

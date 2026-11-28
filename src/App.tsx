@@ -45,7 +45,7 @@ type Project = {
   /** Where this work appears on the main page (e.g. its role in Professional Experience). */
   related?: { href: string; label: string }
   /** Selects the project-specific sections (reading list, data embeds). */
-  tone: "mineral" | "data" | "energy" | "water"
+  tone: "mineral" | "data" | "energy" | "water" | "map"
 }
 
 type CaseVideo = {
@@ -114,8 +114,48 @@ const projects: Project[] = [
     tone: "mineral",
   },
   {
-    slug: "clean-energy-innovation",
+    slug: "canada-data-centers",
     number: "02",
+    title: "Mapping Canada’s AI data center boom",
+    eyebrow: "Energy and AI · Data visualization",
+    summary:
+      "An independent interactive map of where Canada’s data centers are and the factors that affect them.",
+    description:
+      "An independent interactive map of Canada’s data centers, built to show where they are, where they are headed and what shapes where they go.",
+    cover: {
+      title: "Data Centers",
+      image: "/covers/cover-data-centers.webp",
+      alt: "A white server rack with purple cables",
+      color: "#9a2a6b",
+    },
+    caseHeadline: "Mapping Canada’s AI data center boom",
+    caseIntroduction:
+      "An independent interactive map of Canada’s data centers. Canada’s data centers are going big and heading west, so I mapped where they are and the factors that affect them.",
+    contributions: [
+      {
+        number: "01",
+        title: "Finding projects and mapping growth",
+        highlight: "78% of planned sites in Alberta",
+        body: "Compiled 135 data center sites from provincial, utility and company sources, and compared planned and operating sites by province.",
+      },
+      {
+        number: "02",
+        title: "Applying a policy lens",
+        highlight: "Policy, global trends and energy mix",
+        body: "Reviewed provincial data center strategies and rules, global energy and AI reports, and each province’s electricity mix to identify data center trends across Canada.",
+      },
+      {
+        number: "03",
+        title: "Building the map",
+        highlight: "Built with Claude and ChatGPT",
+        body: "Prototyped in Figma and Lovable, then coded the map with Claude and ChatGPT. Added layers for power lines, clean power generation, population, water stress and landforms.",
+      },
+    ],
+    tone: "map",
+  },
+  {
+    slug: "clean-energy-innovation",
+    number: "03",
     title: "Clean energy technology & innovation",
     eyebrow: "Clean energy · Carbon management",
     summary:
@@ -162,7 +202,7 @@ const projects: Project[] = [
   },
   {
     slug: "pacific-renewable-energy",
-    number: "03",
+    number: "04",
     title: "Pacific renewable energy data visualization",
     eyebrow: "Energy transitions · Data visualization",
     summary:
@@ -202,7 +242,7 @@ const projects: Project[] = [
   },
   {
     slug: "drinking-water-micropollutants",
-    number: "04",
+    number: "05",
     title: "Predicting micropollutant removal in drinking water",
     eyebrow: "Environmental engineering · Water treatment",
     summary:
@@ -340,7 +380,7 @@ type HomeObject = {
   layers: { src: string; className?: string }[]
   /** Faint animated steam above the object (drawn in SVG, shown on hover). */
   steam?: boolean
-  /** The four Selected Work issues as a stack that fans out on hover. */
+  /** The five Selected Work issues as a stack that fans out on hover. */
   magazines?: boolean
 }
 
@@ -427,7 +467,7 @@ function IssueArt({ project, decorative = false }: { project: Project; decorativ
 }
 
 /**
- * The homepage's Selected Work object: the four issues lying in a loose
+ * The homepage's Selected Work object: the five issues lying in a loose
  * stack on the table (CSS 3D), fanning out when the object is hovered or
  * focused. Pointer events go to a fixed hit area, not the moving covers,
  * so the fan never flickers.
@@ -656,8 +696,8 @@ function MagazineExperiment({
           <em>{section("selected-work").label.split(" ").at(-1)}</em>
         </h2>
         <p className="ps-lede">
-          From advancing critical minerals investments to exploring energy systems and drinking
-          water technologies, these projects reflect how I combine technical analysis, strategic
+          From advancing critical minerals investments and mapping Canada’s data center growth to
+          exploring energy systems and drinking water technologies, these projects reflect how I combine technical analysis, strategic
           thinking and project execution to tackle complex challenges.
         </p>
       </header>
@@ -883,7 +923,29 @@ const readingLists: Partial<Record<Project["tone"], { label: string; heading: st
       },
     ],
   },
+  map: {
+    label: "Further reading",
+    heading: "Research behind the map",
+    links: [
+      {
+        featured: true,
+        href: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6464099",
+        kicker: "Featured research · Data centers in Canada",
+        meta: "York University | 2026",
+        title: "Rolheiser et al., data centers in Canada",
+        text: "A main source for the planned and operating data center counts on the map.",
+      },
+      {
+        href: "https://www.iea.org/reports/energy-and-ai",
+        kicker: "Secondary resource · Energy context",
+        title: "International Energy Agency (IEA), Energy and AI (2025)",
+        text: "Global electricity demand from data centers and AI.",
+      },
+    ],
+  },
 }
+
+const dataCenterMapUrl = "https://sabrinabedjera.github.io/AI-Energy-Dashboard/"
 
 const flourishCharts = [
   { id: "30103551", kind: "01 · Packed bubble chart", title: "Pacific Energy Systems Are Transitioning to Renewables", hint: "Interactive: hover or tap a bubble for details." },
@@ -1021,6 +1083,45 @@ function MagazineCaseStudy({
           ))}
         </div>
       </section>
+
+      {project.tone === "map" && (
+        <section className="cs-section cs-data" aria-labelledby="map-title">
+          <header className="cs-section__head">
+            <p className="cs-kicker">Interactive map</p>
+            <h2 id="map-title">Explore the map</h2>
+            <p className="cs-section__intro">
+              Explore where data centers are being built across Canada. Filter by status and size,
+              switch on power, water and population layers, and click a province for its strategy and
+              rules.
+            </p>
+          </header>
+          <div className="cs-data__charts">
+            <article className="cs-chart cs-chart--map">
+              <header>
+                <div>
+                  <span>01 · Interactive map</span>
+                  <h3>Canada’s AI boom: where data centers are and where they are headed</h3>
+                  <p className="cs-chart__hint">
+                    Interactive: click a dot or a province for details, or use the buttons to filter
+                    and add layers.
+                  </p>
+                </div>
+                <a href={dataCenterMapUrl} target="_blank" rel="noreferrer">
+                  Open the full map <span aria-hidden="true">↗</span>
+                </a>
+              </header>
+              <iframe
+                title="Interactive map of Canada’s data centers"
+                src={`${dataCenterMapUrl}#explore`}
+                loading="lazy"
+              />
+              <a className="cs-chart__phone" href={dataCenterMapUrl} target="_blank" rel="noreferrer">
+                Open the interactive map <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+          </div>
+        </section>
+      )}
 
       {project.tone === "data" && (
         <>
