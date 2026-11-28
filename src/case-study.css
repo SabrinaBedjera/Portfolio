@@ -328,13 +328,16 @@
 .cs-chart--map iframe { height: clamp(640px, 62vw, 860px); }
 /* the obvious way out to the full map, in the section heading and outside the frame */
 .cs .cs-fullmap {
-  display: inline-block;
-  margin-top: 24px;
-  padding: 14px 26px;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 32px;
+  padding: 36px 48px;
+  text-align: center;
   background: var(--cs-accent);
-  border: 1px solid var(--cs-accent);
+  border: 2px solid var(--cs-accent);
   color: #fff;
-  font-size: 16px;
+  font-size: 28px;
   font-weight: 600;
   letter-spacing: .02em;
   text-decoration: none;
@@ -451,5 +454,6 @@
   .cs-chart--tall iframe { height: 640px; }
   /* the full map is heavy on a phone, so there the button above opens it in its own tab */
   .cs-chart--map { display: none; }
+  .cs .cs-fullmap { padding: 24px 18px; font-size: 20px; }
   .cs-footer { flex-direction: column; align-items: flex-start; }
 }
