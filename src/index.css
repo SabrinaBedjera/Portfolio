@@ -4478,6 +4478,21 @@ footer {
     min-height: 820px;
   }
 
+  /* five issue numbers no longer fit between Previous and Next on a phone,
+     so the numbers take their own row below the two buttons */
+  .cover-browser__navigation {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .cover-browser__navigation > button {
+    min-width: 0;
+  }
+  .cover-browser__index {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
   .cover-browser__stage {
     height: clamp(520px, 92vw, 580px);
   }
