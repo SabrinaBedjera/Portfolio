@@ -326,7 +326,21 @@
 /* the animated scatterplot needs room for its legend, axis labels and time controls */
 .cs-chart--tall iframe { height: clamp(580px, 62vw, 780px); }
 .cs-chart--map iframe { height: clamp(640px, 62vw, 860px); }
-.cs-chart__phone { display: none; }
+/* the obvious way out to the full map, in the section heading and outside the frame */
+.cs .cs-fullmap {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 14px 26px;
+  background: var(--cs-accent);
+  border: 1px solid var(--cs-accent);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-decoration: none;
+}
+.cs .cs-fullmap:hover { background: #fff; color: var(--cs-accent); }
+.cs .cs-fullmap:focus-visible { outline: 2px solid var(--cs-accent); outline-offset: 3px; }
 
 .cs-cta {
   max-width: none;
@@ -435,8 +449,7 @@
   .cs-chart header { flex-direction: column; align-items: flex-start; }
   .cs-chart iframe { height: 520px; }
   .cs-chart--tall iframe { height: 640px; }
-  /* the full map is heavy on a phone, so it opens in its own tab */
-  .cs-chart--map iframe, .cs-chart--map header a { display: none; }
-  .cs-chart--map .cs-chart__phone { display: block; padding: 20px; color: var(--cs-accent); font-size: 16px; font-weight: 600; }
+  /* the full map is heavy on a phone, so there the button above opens it in its own tab */
+  .cs-chart--map { display: none; }
   .cs-footer { flex-direction: column; align-items: flex-start; }
 }
