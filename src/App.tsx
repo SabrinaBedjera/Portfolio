@@ -135,7 +135,7 @@ const projects: Project[] = [
       {
         number: "01",
         title: "Finding projects and mapping growth",
-        highlight: "78% of planned sites in Alberta",
+        highlight: "Most planned data centers are in Alberta",
         body: "Compiled 135 data center sites from provincial, utility and company sources, and compared planned and operating sites by province.",
       },
       {
