@@ -116,7 +116,7 @@
   margin-top: 18px;
   color: var(--cs-accent);
   font-size: clamp(50px, 6.2vw, 104px);
-  line-height: .92;
+  line-height: 1.04;
 }
 .cs-hero__intro {
   max-width: 560px;
