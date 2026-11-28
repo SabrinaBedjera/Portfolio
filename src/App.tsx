@@ -1112,7 +1112,7 @@ function MagazineCaseStudy({
               </header>
               <iframe
                 title="Interactive map of Canada’s data centers"
-                src={`${dataCenterMapUrl}#explore`}
+                src={`${dataCenterMapUrl}?embed`}
                 loading="lazy"
               />
               <a className="cs-chart__phone" href={dataCenterMapUrl} target="_blank" rel="noreferrer">
