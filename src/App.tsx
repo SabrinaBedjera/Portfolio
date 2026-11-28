@@ -1094,6 +1094,9 @@ function MagazineCaseStudy({
               switch on power, water and population layers, and click a province for its strategy and
               rules.
             </p>
+            <a className="cs-fullmap" href={dataCenterMapUrl} target="_blank" rel="noreferrer">
+              Explore the full map and findings <span aria-hidden="true">↗</span>
+            </a>
           </header>
           <div className="cs-data__charts">
             <article className="cs-chart cs-chart--map">
@@ -1106,18 +1109,12 @@ function MagazineCaseStudy({
                     and add layers.
                   </p>
                 </div>
-                <a href={dataCenterMapUrl} target="_blank" rel="noreferrer">
-                  Open the full map <span aria-hidden="true">↗</span>
-                </a>
               </header>
               <iframe
                 title="Interactive map of Canada’s data centers"
                 src={`${dataCenterMapUrl}?embed`}
                 loading="lazy"
               />
-              <a className="cs-chart__phone" href={dataCenterMapUrl} target="_blank" rel="noreferrer">
-                Open the interactive map <span aria-hidden="true">↗</span>
-              </a>
             </article>
           </div>
         </section>
