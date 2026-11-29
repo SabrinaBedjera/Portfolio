@@ -234,7 +234,8 @@ const associations = [
 /**
  * Professional Experience: a horizontal overview whose milestones select a
  * role, and the roles as a vertical timeline. The selected role stays
- * highlighted, and a small brass rocket flies along the rail to it.
+ * highlighted, and a small brass rocket flies along the rail to it when a
+ * milestone is tapped. It stays still while scrolling.
  */
 function Experience() {
   const [active, setActive] = useState(roles[0].id)
@@ -271,46 +272,6 @@ function Experience() {
 
   useEffect(() => () => {
     if (arrived.current) window.clearTimeout(arrived.current)
-  }, [])
-
-  // Scrolling moves the rocket too, in both directions. While the page moves, the rocket
-  // rides the rail right beside the middle of the screen, so it never runs ahead of you.
-  useEffect(() => {
-    let frame = 0
-    let idle = 0
-    let lastY = window.scrollY
-    const follow = () => {
-      frame = 0
-      const goingDown = window.scrollY >= lastY
-      lastY = window.scrollY
-      const line = window.innerHeight * 0.45
-      let current = roles[0].id
-      for (const role of roles) {
-        const top = document.getElementById(role.id)?.getBoundingClientRect().top
-        if (top !== undefined && top <= line) current = role.id
-      }
-      if (current !== activeRef.current) {
-        activeRef.current = current
-        setActive(current)
-      }
-      const listTop = list.current?.getBoundingClientRect().top ?? 0
-      const first = parkingSpot(roles[0].id)
-      const last = parkingSpot(roles[roles.length - 1].id)
-      moveCar(Math.min(last, Math.max(first, line - listTop)), goingDown ? "down" : "up", true)
-      if (arrived.current) window.clearTimeout(arrived.current)
-      window.clearTimeout(idle)
-      // when scrolling stops the rocket stays put and just turns upright
-      idle = window.setTimeout(() => {
-        car.current?.classList.remove("ps-car--down", "ps-car--up")
-      }, 200)
-    }
-    const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(follow) }
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => {
-      window.removeEventListener("scroll", onScroll)
-      window.clearTimeout(idle)
-      if (frame) window.cancelAnimationFrame(frame)
-    }
   }, [])
 
   const select = (roleId: string) => {
