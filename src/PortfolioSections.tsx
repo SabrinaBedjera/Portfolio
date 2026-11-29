@@ -241,6 +241,7 @@ function Experience() {
   const [drive, setDrive] = useState<{ top: number; heading: "down" | "up" | null }>({ top: 0, heading: null })
   const list = useRef<HTMLOListElement>(null)
   const arrived = useRef<number | null>(null)
+  const activeRef = useRef(roles[0].id)
 
   // where the car parks: just above the selected role's marker on the rail
   const parkingSpot = (roleId: string) => {
@@ -261,9 +262,39 @@ function Experience() {
     if (arrived.current) window.clearTimeout(arrived.current)
   }, [])
 
+  // scrolling moves the rocket too: it flies to whichever entry is nearest the middle of the screen
+  useEffect(() => {
+    let frame = 0
+    const follow = () => {
+      frame = 0
+      const line = window.innerHeight * 0.45
+      let current = roles[0].id
+      for (const role of roles) {
+        const top = document.getElementById(role.id)?.getBoundingClientRect().top
+        if (top !== undefined && top <= line) current = role.id
+      }
+      const previous = activeRef.current
+      if (previous === current) return
+      activeRef.current = current
+      const from = parkingSpot(previous)
+      const to = parkingSpot(current)
+      setActive(current)
+      setDrive({ top: to, heading: to === from ? null : to > from ? "down" : "up" })
+      if (arrived.current) window.clearTimeout(arrived.current)
+      arrived.current = window.setTimeout(() => setDrive((d) => ({ ...d, heading: null })), 950)
+    }
+    const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(follow) }
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [])
+
   const select = (roleId: string) => {
     const from = parkingSpot(active)
     const to = parkingSpot(roleId)
+    activeRef.current = roleId
     setActive(roleId)
     setDrive({ top: to, heading: to === from ? null : to > from ? "down" : "up" })
     if (arrived.current) window.clearTimeout(arrived.current)
