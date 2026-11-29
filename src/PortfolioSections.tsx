@@ -238,7 +238,7 @@ const associations = [
  */
 function Experience() {
   const [active, setActive] = useState(roles[0].id)
-  const [drive, setDrive] = useState<{ top: number; heading: "down" | "up" | null }>({ top: 0, heading: null })
+  const [drive, setDrive] = useState<{ top: number; heading: "down" | "up" | null; tracking?: boolean }>({ top: 0, heading: null })
   const list = useRef<HTMLOListElement>(null)
   const arrived = useRef<number | null>(null)
   const activeRef = useRef(roles[0].id)
@@ -262,31 +262,41 @@ function Experience() {
     if (arrived.current) window.clearTimeout(arrived.current)
   }, [])
 
-  // scrolling moves the rocket too: it flies to whichever entry is nearest the middle of the screen
+  // Scrolling moves the rocket too, in both directions. While the page moves, the rocket
+  // rides the rail right beside the middle of the screen, so it can never run ahead of
+  // you. When scrolling pauses it settles onto the marker of the entry you are reading.
   useEffect(() => {
     let frame = 0
+    let idle = 0
+    let lastY = window.scrollY
     const follow = () => {
       frame = 0
+      const goingDown = window.scrollY >= lastY
+      lastY = window.scrollY
       const line = window.innerHeight * 0.45
       let current = roles[0].id
       for (const role of roles) {
         const top = document.getElementById(role.id)?.getBoundingClientRect().top
         if (top !== undefined && top <= line) current = role.id
       }
-      const previous = activeRef.current
-      if (previous === current) return
       activeRef.current = current
-      const from = parkingSpot(previous)
-      const to = parkingSpot(current)
       setActive(current)
-      setDrive({ top: to, heading: to === from ? null : to > from ? "down" : "up" })
+      const listTop = list.current?.getBoundingClientRect().top ?? 0
+      const first = parkingSpot(roles[0].id)
+      const last = parkingSpot(roles[roles.length - 1].id)
+      const top = Math.min(last, Math.max(first, line - listTop))
+      setDrive({ top, heading: goingDown ? "down" : "up", tracking: true })
       if (arrived.current) window.clearTimeout(arrived.current)
-      arrived.current = window.setTimeout(() => setDrive((d) => ({ ...d, heading: null })), 950)
+      window.clearTimeout(idle)
+      idle = window.setTimeout(() => {
+        setDrive({ top: parkingSpot(activeRef.current), heading: null, tracking: false })
+      }, 160)
     }
     const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(follow) }
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => {
       window.removeEventListener("scroll", onScroll)
+      window.clearTimeout(idle)
       if (frame) window.cancelAnimationFrame(frame)
     }
   }, [])
@@ -338,7 +348,7 @@ function Experience() {
 
       <ol className="ps-roles" ref={list}>
         <li
-          className={`ps-car${drive.heading ? ` ps-car--${drive.heading}` : ""}`}
+          className={`ps-car${drive.heading ? ` ps-car--${drive.heading}` : ""}${drive.tracking ? " ps-car--tracking" : ""}`}
           style={{ top: drive.top }}
           aria-hidden="true"
         >

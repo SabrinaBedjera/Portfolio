@@ -505,6 +505,8 @@
   transition: transform .28s ease;
 }
 .ps-car--down img { transform: rotate(180deg); }
+/* while the page is scrolling the rocket stays glued to the middle of the screen */
+.ps-car--tracking { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   .ps-car, .ps-car img { transition: none; }
   .ps-car--down img { transform: none; }
