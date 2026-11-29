@@ -238,12 +238,12 @@ const associations = [
  */
 function Experience() {
   const [active, setActive] = useState(roles[0].id)
-  const [drive, setDrive] = useState<{ top: number; heading: "down" | "up" | null; tracking?: boolean }>({ top: 0, heading: null })
   const list = useRef<HTMLOListElement>(null)
+  const car = useRef<HTMLLIElement>(null)
   const arrived = useRef<number | null>(null)
   const activeRef = useRef(roles[0].id)
 
-  // where the car parks: just above the selected role's marker on the rail
+  // where the rocket parks: just above the selected role's marker on the rail
   const parkingSpot = (roleId: string) => {
     const entry = document.getElementById(roleId)
     const marker = entry?.querySelector<HTMLElement>(".ps-role__when")
@@ -251,20 +251,30 @@ function Experience() {
     return marker.getBoundingClientRect().top - list.current.getBoundingClientRect().top
   }
 
+  // The rocket is moved straight on the page rather than through React state, so
+  // following the scroll never re-renders the section and stays smooth on phones.
+  const moveCar = (top: number, heading: "down" | "up" | null, tracking: boolean) => {
+    const el = car.current
+    if (!el) return
+    el.style.top = `${top}px`
+    el.classList.toggle("ps-car--down", heading === "down")
+    el.classList.toggle("ps-car--up", heading === "up")
+    el.classList.toggle("ps-car--tracking", tracking)
+  }
+
   useLayoutEffect(() => {
-    const place = () => setDrive((d) => ({ ...d, top: parkingSpot(active) }))
+    const place = () => moveCar(parkingSpot(activeRef.current), null, false)
     place()
     window.addEventListener("resize", place)
     return () => window.removeEventListener("resize", place)
-  }, [active])
+  }, [])
 
   useEffect(() => () => {
     if (arrived.current) window.clearTimeout(arrived.current)
   }, [])
 
   // Scrolling moves the rocket too, in both directions. While the page moves, the rocket
-  // rides the rail right beside the middle of the screen, so it can never run ahead of
-  // you. When scrolling pauses it settles onto the marker of the entry you are reading.
+  // rides the rail right beside the middle of the screen, so it never runs ahead of you.
   useEffect(() => {
     let frame = 0
     let idle = 0
@@ -279,18 +289,20 @@ function Experience() {
         const top = document.getElementById(role.id)?.getBoundingClientRect().top
         if (top !== undefined && top <= line) current = role.id
       }
-      activeRef.current = current
-      setActive(current)
+      if (current !== activeRef.current) {
+        activeRef.current = current
+        setActive(current)
+      }
       const listTop = list.current?.getBoundingClientRect().top ?? 0
       const first = parkingSpot(roles[0].id)
       const last = parkingSpot(roles[roles.length - 1].id)
-      const top = Math.min(last, Math.max(first, line - listTop))
-      setDrive({ top, heading: goingDown ? "down" : "up", tracking: true })
+      moveCar(Math.min(last, Math.max(first, line - listTop)), goingDown ? "down" : "up", true)
       if (arrived.current) window.clearTimeout(arrived.current)
       window.clearTimeout(idle)
+      // when scrolling stops the rocket stays put and just turns upright
       idle = window.setTimeout(() => {
-        setDrive({ top: parkingSpot(activeRef.current), heading: null, tracking: false })
-      }, 160)
+        car.current?.classList.remove("ps-car--down", "ps-car--up")
+      }, 200)
     }
     const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(follow) }
     window.addEventListener("scroll", onScroll, { passive: true })
@@ -302,13 +314,13 @@ function Experience() {
   }, [])
 
   const select = (roleId: string) => {
-    const from = parkingSpot(active)
+    const from = parkingSpot(activeRef.current)
     const to = parkingSpot(roleId)
     activeRef.current = roleId
     setActive(roleId)
-    setDrive({ top: to, heading: to === from ? null : to > from ? "down" : "up" })
+    moveCar(to, to === from ? null : to > from ? "down" : "up", false)
     if (arrived.current) window.clearTimeout(arrived.current)
-    arrived.current = window.setTimeout(() => setDrive((d) => ({ ...d, heading: null })), 950)
+    arrived.current = window.setTimeout(() => car.current?.classList.remove("ps-car--down", "ps-car--up"), 950)
     const entry = document.getElementById(roleId)
     if (!entry) return
     // restart the arrival highlight even when the same milestone is chosen again
@@ -348,8 +360,8 @@ function Experience() {
 
       <ol className="ps-roles" ref={list}>
         <li
-          className={`ps-car${drive.heading ? ` ps-car--${drive.heading}` : ""}${drive.tracking ? " ps-car--tracking" : ""}`}
-          style={{ top: drive.top }}
+          className="ps-car"
+          ref={car}
           aria-hidden="true"
         >
           <img src="/home-objects/timeline-rocket.webp" alt="" draggable={false} />
